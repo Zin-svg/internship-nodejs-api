@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Registration {
+  id        Int     @id @default(autoincrement())
+  
+  // Personal Info
+  fullName  String
+  email     String  @unique
+  phone     String
+  
+  // Residential Address
+  resStreet String
+  resCity   String
+  resZip    String
+  
+  // Postal Address (Same as checkbox)
+  sameAsRes Boolean @default(false)
+  postStreet String?
+  postCity   String?
+  postZip    String?
+
+  createdAt DateTime @default(now())
+}
